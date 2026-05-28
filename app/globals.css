@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #EDEDED;
+  --card: #FFFFFF;
+  --text: #0A0A0A;
+  --muted: #666666;
+  --yellow: #FFFF00;
+  --red: #FF4D00;
+  --green: #22C55E;
+  --border: rgba(0, 0, 0, 0.08);
+  --name-color: #0A0A0A;
+  --period-color: #FF4D00;
+}
+
+.dark {
+  --bg: #111111;
+  --card: #1A1A1A;
+  --text: #F0F0F0;
+  --muted: #888888;
+  --yellow: #FFFF00;
+  --red: #FF4D00;
+  --green: #22C55E;
+  --border: rgba(255, 255, 255, 0.08);
+  --name-color: #FF4D00;
+  --period-color: #22C55E;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  /* DOM SVG cursor replaces native cursor site-wide */
+  cursor: none !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--text);
 }
